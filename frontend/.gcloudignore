@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+node_modules
+**/node_modules
+**/.next
+**/.pytest_cache
+**/__pycache__
+*.log
+backend-dev.err.log
+backend-dev.out.log
+frontend-dev.err.log
+frontend-dev.out.log
+backend_env.yaml

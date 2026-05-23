@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-royal-dark text-museum-marble min-h-screen selection:bg-royal-gold selection:text-royal-dark;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b090e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #7a1b24;
+    border-radius: 4px;
+    border: 2px solid #0b090e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #dfb247;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-royal-gold via-yellow-400 to-royal-gold text-royal-dark font-serif font-bold uppercase tracking-[0.1em] rounded border border-royal-gold/50 shadow-[0_0_15px_rgba(223,178,71,0.2)] hover:shadow-[0_0_25px_rgba(223,178,71,0.45)] hover:border-royal-gold transition-all duration-300 transform active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-black/40 text-royal-gold font-serif font-semibold rounded border border-royal-gold/30 hover:bg-royal-gold/10 hover:border-royal-gold transition-all duration-300 transform active:scale-95;
+  }
+  
+  .card {
+    @apply bg-royal-indigo/25 backdrop-blur-md rounded-xl border border-royal-gold/20 p-6 shadow-[0_4px_30px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.05),0_0_15px_rgba(223,178,71,0.03)] hover:shadow-[0_4px_30px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.08),0_0_20px_rgba(223,178,71,0.1)] hover:border-royal-gold/45 transition-all duration-500;
+  }
+
+  .card-gilded {
+    @apply card border-2 border-royal-gold/40 shadow-[0_0_25px_rgba(223,178,71,0.1)];
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(223, 178, 71, 0.4), 0 0 20px rgba(223, 178, 71, 0.2);
+  }
+
+  .text-glow-crimson {
+    text-shadow: 0 0 12px rgba(122, 27, 36, 0.6), 0 0 24px rgba(122, 27, 36, 0.3);
+  }
+
+  .gold-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-royal-gold/40 to-transparent my-6;
+  }
+
+  .input-royal {
+    @apply min-w-0 flex-1 rounded border border-royal-gold/20 bg-black/40 px-4 py-3 text-museum-marble outline-none transition-all duration-300 focus:border-royal-gold focus:ring-1 focus:ring-royal-gold/30 placeholder-museum-marble/40;
+  }
+}

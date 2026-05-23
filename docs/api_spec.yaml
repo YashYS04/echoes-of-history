@@ -1,0 +1,130 @@
+openapi: 3.0.1
+info:
+  title: Echoes of History API
+  version: 1.0.0
+  description: Stateful historical world simulation API powered by FastAPI, LangGraph, Gemma 4, Supabase, and RAG.
+servers:
+  - url: http://localhost:8000
+    description: Development server
+paths:
+  /worlds/:
+    get:
+      summary: List playable historical worlds
+      responses:
+        "200":
+          description: World list
+  /worlds/{world_id}:
+    get:
+      summary: Get world metadata
+      parameters:
+        - name: world_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: World metadata
+  /worlds/{world_id}/instances:
+    post:
+      summary: Create or restore a playable world instance
+      parameters:
+        - name: world_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id: { type: string, default: demo-user }
+      responses:
+        "200":
+          description: World instance with initial state
+  /timelines/branches:
+    get:
+      summary: List canonical and simulated timeline branches
+      responses:
+        "200":
+          description: Branch list
+  /timelines/checkpoints:
+    get:
+      summary: List saved checkpoints
+      responses:
+        "200":
+          description: Checkpoint list
+  /timelines/compare:
+    post:
+      summary: Compare two branches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                left_branch_id: { type: string }
+                right_branch_id: { type: string }
+      responses:
+        "200":
+          description: Branch comparison
+  /debates/run:
+    post:
+      summary: Run an orchestrated multi-character debate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [topic]
+              properties:
+                topic: { type: string }
+                world_id: { type: string, default: roman-senate-44bce }
+                round_count: { type: integer, default: 5 }
+      responses:
+        "200":
+          description: Structured debate transcript
+  /alt-history/project:
+    post:
+      summary: Run alternate-history projection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [premise]
+              properties:
+                premise: { type: string }
+                world_id: { type: string }
+                horizon_ticks: { type: integer, default: 5 }
+      responses:
+        "200":
+          description: Assumptions, divergences, stabilisers, end states, uncertainty notes
+  /saves/:
+    get:
+      summary: List saved simulations
+      responses:
+        "200":
+          description: Saved simulations
+    post:
+      summary: Save a simulation snapshot
+      responses:
+        "200":
+          description: Saved simulation
+components:
+  schemas:
+    WorldState:
+      type: object
+      properties:
+        factions: { type: object }
+        resources: { type: object }
+        laws: { type: array, items: { type: string } }
+        unrest: { type: number }
+        alliances: { type: object }
+        current_events: { type: array, items: { type: object } }
+        locations: { type: object }
+        era: { type: string }
