@@ -2,9 +2,9 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: [
       'build',
-      '-t', 'us-central1-docker.pkg.dev/gemma-496406/echoes-repo/frontend:latest',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/echoes-repo/frontend:latest',
       '--build-arg', 'NEXT_PUBLIC_API_URL=$_NEXT_PUBLIC_API_URL',
       '.'
     ]
 images:
-  - 'us-central1-docker.pkg.dev/gemma-496406/echoes-repo/frontend:latest'
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/echoes-repo/frontend:latest'
